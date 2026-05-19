@@ -62,8 +62,20 @@
       self.webView.scrollView.opaque = NO;
       self.webView.scrollView.backgroundColor = [UIColor clearColor];
 
-      [self.viewController.view insertSubview:self.cameraRenderController.view atIndex:0];
-      [self.webView.superview bringSubviewToFront:self.webView];
+      /* Set the main container transparent */
+      UIView *webContainer = self.webView.superview;
+
+      if(webContainer == nil){
+        webContainer = self.viewController.view;
+      }
+
+      webContainer.opaque = NO;
+      webContainer.backgroundColor = [UIColor clearColor];
+
+      /* Reorder the layers */
+      [webContainer insertSubview:self.cameraRenderController.view belowSubview:self.webView];
+      [webContainer bringSubviewToFront:self.webView];
+
     } else {
       self.cameraRenderController.view.alpha = alpha;
       [self.webView.superview insertSubview:self.cameraRenderController.view aboveSubview:self.webView];
